@@ -1,0 +1,21 @@
+# Render.com blueprint -- one-click deploy of the hosted Reel Generator.
+# Push this repo to GitHub, then in Render: New > Blueprint > pick the repo.
+services:
+  - type: web
+    name: reel-generator
+    runtime: docker
+    plan: standard          # FFmpeg renders need real CPU/RAM; starter may be tight
+    healthCheckPath: /api/health
+    envVars:
+      - key: RENDER_CONCURRENCY
+        value: "1"          # serial renders; raise only on a bigger instance
+      - key: MAX_UPLOAD_MB
+        value: "1024"
+      - key: JOB_TTL_SECONDS
+        value: "21600"      # auto-delete job files after 6h
+      - key: APP_PASSWORD
+        sync: false         # set a shared password in the dashboard to gate access
+    disk:
+      name: reel-data
+      mountPath: /data      # persists uploads + rendered outputs across restarts
+      sizeGB: 10

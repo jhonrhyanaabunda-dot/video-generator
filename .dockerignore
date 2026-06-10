@@ -1,0 +1,10 @@
+venv/
+data/
+testbed/
+__pycache__/
+*.pyc
+server.log
+.git/
+.gitignore
+*.md
+native_dialog.py

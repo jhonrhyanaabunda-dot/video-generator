@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reel Generator — Car Dealership</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body data-needs-password="{{ '1' if needs_password else '0' }}">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▶</span>
+      <div>
+        <h1>Dealership Reel Generator</h1>
+        <p>Upload your lot footage and get a polished 30s vertical Reel.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- LEFT: configuration -->
+    <section class="card">
+      <h2>1 · Upload Media</h2>
+
+      <label class="field">
+        <span>Source videos <em>(required — select multiple)</em></span>
+        <input id="source_files" type="file" accept="video/*" multiple class="file" />
+        <small class="hint">Name clips by their content (e.g. <code>red-suv-front.mp4</code>)
+          so the AI can match them to your script.</small>
+      </label>
+
+      <label class="field">
+        <span>Music <em>(optional — one or more tracks)</em></span>
+        <input id="music_files" type="file" accept="audio/*" multiple class="file" />
+      </label>
+
+      <label class="field">
+        <span>Closing frame <em>(optional — image or video)</em></span>
+        <input id="closing_file" type="file" accept="video/*,image/*" class="file" />
+      </label>
+
+      <h2>2 · AI</h2>
+      <label class="field">
+        <span>OpenAI API key <em>(optional — enables smart selection)</em></span>
+        <input id="api_key" type="password" placeholder="sk-..." autocomplete="off" />
+        <small class="hint">Sent only with your render request, never stored on the
+          server. Without it, matching falls back to filenames.</small>
+      </label>
+
+      <h2>2b · Branding &amp; Style</h2>
+      <label class="field">
+        <span>Logo watermark <em>(optional — PNG, top-right)</em></span>
+        <input id="logo_file" type="file" accept="image/*" class="file" />
+      </label>
+
+      <div class="row two">
+        <label class="field">
+          <span>Brand color <em>(text boxes)</em></span>
+          <input id="brand_color" type="color" value="#000000" class="color" />
+        </label>
+        <label class="field">
+          <span>Font <em>(optional .ttf)</em></span>
+          <input id="font_file" type="file" accept=".ttf,.otf,.ttc" class="file" />
+        </label>
+      </div>
+
+      <label class="check">
+        <input id="transitions" type="checkbox" />
+        <span>Crossfade transitions between clips</span>
+      </label>
+    </section>
+
+    <!-- RIGHT: script -->
+    <section class="card">
+      <h2>3 · Script — 6 Beats</h2>
+      <p class="hint">Each beat becomes ~4.3s of video. The 7th beat is your closing CTA.</p>
+      <div id="beats"></div>
+    </section>
+  </main>
+
+  <section class="card render-card">
+    <div class="render-row">
+      <button id="preview-sel" class="ghost big">Preview Selection</button>
+      <button id="render" class="primary">Render Video</button>
+      <div class="progress-wrap">
+        <div class="bar"><div id="bar-fill"></div></div>
+        <div id="status" class="status">Idle</div>
+      </div>
+    </div>
+
+    <div id="selection" class="selection hidden">
+      <div class="sel-head">
+        Clip selection — review &amp; override before rendering. The render will
+        use exactly what's shown here.
+      </div>
+      <div id="sel-rows"></div>
+    </div>
+
+    <pre id="log" class="log"></pre>
+    <div id="result" class="result hidden"></div>
+    <video id="preview" class="preview hidden" controls playsinline></video>
+    <a id="download" class="dl-btn hidden">⬇ Download MP4</a>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

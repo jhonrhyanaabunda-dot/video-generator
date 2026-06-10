@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# App runtime data (uploads + rendered outputs)
+data/
+testbed/
+server.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
